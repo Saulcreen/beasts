@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BRAWL BEASTS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ░░░ PANTALLA: INTRO / LOADING ░░░ -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-bg">
+      <div class="floating-shapes">
+        <div class="shape s1"></div>
+        <div class="shape s2"></div>
+        <div class="shape s3"></div>
+        <div class="shape s4"></div>
+        <div class="shape s5"></div>
+      </div>
+    </div>
+    <div class="intro-content">
+      <div class="game-logo">
+        <span class="logo-brawl">BRAWL</span>
+        <span class="logo-beasts">BEASTS</span>
+        <div class="logo-sub">¡El juego de peleas más loco!</div>
+      </div>
+      <div class="loading-bar-wrapper">
+        <div class="loading-label">Cargando...</div>
+        <div class="loading-track">
+          <div class="loading-fill" id="loading-fill"></div>
+        </div>
+        <div class="loading-pct" id="loading-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ PANTALLA: MENÚ PRINCIPAL ░░░ -->
+  <div class="screen" id="screen-menu">
+    <div class="menu-bg">
+      <div class="wood-plank top"></div>
+      <div class="wood-plank bottom"></div>
+      <div class="menu-characters">
+        <div class="menu-char char-left">🥊</div>
+        <div class="menu-char char-right">🥊</div>
+      </div>
+    </div>
+    <div class="menu-content">
+      <div class="game-logo small">
+        <span class="logo-brawl">BRAWL</span>
+        <span class="logo-beasts">BEASTS</span>
+      </div>
+      <nav class="main-menu">
+        <button class="menu-btn primary" onclick="goTo('screen-mode')">
+          <span class="btn-icon">⚔️</span> JUGAR
+        </button>
+        <button class="menu-btn" onclick="goTo('screen-chars')">
+          <span class="btn-icon">🎭</span> PERSONAJES
+        </button>
+        <button class="menu-btn" onclick="goTo('screen-settings')">
+          <span class="btn-icon">⚙️</span> OPCIONES
+        </button>
+        <button class="menu-btn danger" onclick="goTo('screen-credits')">
+          <span class="btn-icon">📜</span> CRÉDITOS
+        </button>
+      </nav>
+      <div class="menu-footer">🏆 Record: 0 victorias</div>
+    </div>
+  </div>
+
+  <!-- ░░░ PANTALLA: MODO DE JUEGO ░░░ -->
+  <div class="screen" id="screen-mode">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-menu')">◀ ATRÁS</button>
+      <h2 class="screen-title">ELIGE TU MODO</h2>
+    </div>
+    <div class="mode-grid">
+      <div class="mode-card" onclick="goTo('screen-chars')">
+        <div class="mode-icon">👥</div>
+        <div class="mode-name">LOCAL 2P</div>
+        <div class="mode-desc">Juega con un amigo en el mismo teclado</div>
+        <div class="mode-tag green">RECOMENDADO</div>
+      </div>
+      <div class="mode-card" onclick="goTo('screen-chars')">
+        <div class="mode-icon">👤</div>
+        <div class="mode-name">1 JUGADOR</div>
+        <div class="mode-desc">Pelea contra la IA en distintos escenarios</div>
+        <div class="mode-tag blue">CLÁSICO</div>
+      </div>
+      <div class="mode-card locked">
+        <div class="mode-icon">🌐</div>
+        <div class="mode-name">ONLINE</div>
+        <div class="mode-desc">Reta a jugadores de todo el mundo</div>
+        <div class="mode-tag red">PRÓXIMO</div>
+        <div class="lock-overlay">🔒</div>
+      </div>
+      <div class="mode-card" onclick="goTo('screen-chars')">
+        <div class="mode-icon">🏆</div>
+        <div class="mode-name">TORNEO</div>
+        <div class="mode-desc">Avanza ronda a ronda hasta la final</div>
+        <div class="mode-tag yellow">ÉPICO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ PANTALLA: SELECCIÓN DE PERSONAJE ░░░ -->
+  <div class="screen" id="screen-chars">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-mode')">◀ ATRÁS</button>
+      <h2 class="screen-title">ELIGE TU BESTIA</h2>
+    </div>
+    <div class="char-select-container">
+      <div class="player-slot" id="player1-slot">
+        <div class="player-label p1">JUGADOR 1</div>
+        <div class="char-preview" id="p1-preview">
+          <div class="char-big">🐻</div>
+          <div class="char-name" id="p1-name">OSO BRAWLER</div>
+          <div class="char-stats">
+            <div class="stat"><span>FUERZA</span><div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div></div>
+            <div class="stat"><span>VELOCIDAD</span><div class="stat-bar"><div class="stat-fill" style="width:60%"></div></div></div>
+            <div class="stat"><span>DEFENSA</span><div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div></div>
+          </div>
+        </div>
+        <div class="char-grid" id="p1-grid">
+          <div class="char-thumb selected" onclick="selectChar(1,0)" data-emoji="🐻" data-name="OSO BRAWLER">🐻</div>
+          <div class="char-thumb" onclick="selectChar(1,1)" data-emoji="🐸" data-name="RANA NINJA">🐸</div>
+          <div class="char-thumb" onclick="selectChar(1,2)" data-emoji="🐺" data-name="LOBO FEROZ">🐺</div>
+          <div class="char-thumb" onclick="selectChar(1,3)" data-emoji="🦊" data-name="ZORRO VELOZ">🦊</div>
+          <div class="char-thumb" onclick="selectChar(1,4)" data-emoji="🐯" data-name="TIGRE RUGIENTE">🐯</div>
+          <div class="char-thumb" onclick="selectChar(1,5)" data-emoji="🦁" data-name="LEON REY">🦁</div>
+          <div class="char-thumb locked" data-emoji="🦅" data-name="AGUILA GUERRERA">🦅<span class="mini-lock">🔒</span></div>
+          <div class="char-thumb locked" data-emoji="🐲" data-name="DRAGON FUEGO">🐲<span class="mini-lock">🔒</span></div>
+        </div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <div class="player-slot" id="player2-slot">
+        <div class="player-label p2">JUGADOR 2</div>
+        <div class="char-preview" id="p2-preview">
+          <div class="char-big">🐸</div>
+          <div class="char-name" id="p2-name">RANA NINJA</div>
+          <div class="char-stats">
+            <div class="stat"><span>FUERZA</span><div class="stat-bar"><div class="stat-fill" style="width:60%"></div></div></div>
+            <div class="stat"><span>VELOCIDAD</span><div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div></div>
+            <div class="stat"><span>DEFENSA</span><div class="stat-bar"><div class="stat-fill" style="width:50%"></div></div></div>
+          </div>
+        </div>
+        <div class="char-grid" id="p2-grid">
+          <div class="char-thumb" onclick="selectChar(2,0)" data-emoji="🐻" data-name="OSO BRAWLER">🐻</div>
+          <div class="char-thumb selected" onclick="selectChar(2,1)" data-emoji="🐸" data-name="RANA NINJA">🐸</div>
+          <div class="char-thumb" onclick="selectChar(2,2)" data-emoji="🐺" data-name="LOBO FEROZ">🐺</div>
+          <div class="char-thumb" onclick="selectChar(2,3)" data-emoji="🦊" data-name="ZORRO VELOZ">🦊</div>
+          <div class="char-thumb" onclick="selectChar(2,4)" data-emoji="🐯" data-name="TIGRE RUGIENTE">🐯</div>
+          <div class="char-thumb" onclick="selectChar(2,5)" data-emoji="🦁" data-name="LEON REY">🦁</div>
+          <div class="char-thumb locked" data-emoji="🦅" data-name="AGUILA GUERRERA">🦅<span class="mini-lock">🔒</span></div>
+          <div class="char-thumb locked" data-emoji="🐲" data-name="DRAGON FUEGO">🐲<span class="mini-lock">🔒</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="char-actions">
+      <button class="menu-btn primary large" onclick="startGame()">¡A PELEAR! ⚔️</button>
+    </div>
+  </div>
+
+  <!-- ░░░ PANTALLA: OPCIONES ░░░ -->
+  <div class="screen" id="screen-settings">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-menu')">◀ ATRÁS</button>
+      <h2 class="screen-title">OPCIONES</h2>
+    </div>
+    <div class="settings-panel">
+      <div class="setting-group">
+        <div class="setting-title">🔊 AUDIO</div>
+        <div class="setting-row">
+          <label>Música</label>
+          <div class="slider-wrap">
+            <input type="range" class="game-slider" value="80" min="0" max="100"/>
+            <span class="slider-val">80%</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Efectos</label>
+          <div class="slider-wrap">
+            <input type="range" class="game-slider" value="100" min="0" max="100"/>
+            <span class="slider-val">100%</span>
+          </div>
+        </div>
+      </div>
+      <div class="setting-group">
+        <div class="setting-title">🎮 CONTROLES P1</div>
+        <div class="controls-grid">
+          <div class="control-item"><span>Mover</span><kbd>WASD</kbd></div>
+          <div class="control-item"><span>Golpe</span><kbd>F</kbd></div>
+          <div class="control-item"><span>Saltar</span><kbd>W</kbd></div>
+          <div class="control-item"><span>Agarrar</span><kbd>G</kbd></div>
+        </div>
+      </div>
+      <div class="setting-group">
+        <div class="setting-title">🎮 CONTROLES P2</div>
+        <div class="controls-grid">
+          <div class="control-item"><span>Mover</span><kbd>←→↑↓</kbd></div>
+          <div class="control-item"><span>Golpe</span><kbd>1</kbd></div>
+          <div class="control-item"><span>Saltar</span><kbd>↑</kbd></div>
+          <div class="control-item"><span>Agarrar</span><kbd>2</kbd></div>
+        </div>
+      </div>
+      <div class="setting-group">
+        <div class="setting-title">🖥️ PANTALLA</div>
+        <div class="setting-row">
+          <label>Resolución</label>
+          <select class="game-select">
+            <option>1280 x 720</option>
+            <option selected>1920 x 1080</option>
+            <option>2560 x 1440</option>
+          </select>
+        </div>
+        <div class="setting-row toggle-row">
+          <label>Pantalla completa</label>
+          <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="settings-save">
+      <button class="menu-btn primary" onclick="goTo('screen-menu')">💾 GUARDAR Y VOLVER</button>
+    </div>
+  </div>
+
+  <!-- ░░░ PANTALLA: CRÉDITOS ░░░ -->
+  <div class="screen" id="screen-credits">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-menu')">◀ ATRÁS</button>
+      <h2 class="screen-title">CRÉDITOS</h2>
+    </div>
+    <div class="credits-scroll">
+      <div class="credits-section">
+        <div class="credits-role">🎮 DISEÑO Y PROGRAMACIÓN</div>
+        <div class="credits-name">Brawl Beasts Studio</div>
+      </div>
+      <div class="credits-section">
+        <div class="credits-role">🎨 ARTE Y ANIMACIÓN</div>
+        <div class="credits-name">Pixel Warriors Team</div>
+      </div>
+      <div class="credits-section">
+        <div class="credits-role">🎵 MÚSICA Y SONIDO</div>
+        <div class="credits-name">Thunder Audio</div>
+      </div>
+      <div class="credits-section">
+        <div class="credits-role">🧪 QA Y TESTING</div>
+        <div class="credits-name">Los Playtesters Locos</div>
+      </div>
+      <div class="credits-logo">
+        <div class="logo-brawl">BRAWL</div>
+        <div class="logo-beasts">BEASTS</div>
+        <div style="margin-top:10px;font-size:0.9rem;opacity:0.7;">© 2025 — Todos los derechos reservados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ PANTALLA: MAP SELECT ░░░ -->
+  <div class="screen" id="screen-mapselect">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-chars')">◀ ATRÁS</button>
+      <h2 class="screen-title">ELIGE EL ESCENARIO</h2>
+    </div>
+    <div class="map-grid">
+      <div class="map-card selected" onclick="selectMap(this,'Tejado de Ciudad')" data-map="city">
+        <div class="map-thumb city-thumb">🏙️</div>
+        <div class="map-name">TEJADO DE CIUDAD</div>
+        <div class="map-desc">¡Cuidado con los bordes!</div>
+      </div>
+      <div class="map-card" onclick="selectMap(this,'Fábrica en Llamas')" data-map="factory">
+        <div class="map-thumb factory-thumb">🏭</div>
+        <div class="map-name">FÁBRICA EN LLAMAS</div>
+        <div class="map-desc">Plataformas que se mueven</div>
+      </div>
+      <div class="map-card" onclick="selectMap(this,'Barco Pirata')" data-map="ship">
+        <div class="map-thumb ship-thumb">⚓</div>
+        <div class="map-name">BARCO PIRATA</div>
+        <div class="map-desc">¡El océano espera abajo!</div>
+      </div>
+      <div class="map-card" onclick="selectMap(this,'Arena del Coliseo')" data-map="arena">
+        <div class="map-thumb arena-thumb">🏛️</div>
+        <div class="map-name">COLISEO ARENA</div>
+        <div class="map-desc">El clásico ring de batalla</div>
+      </div>
+    </div>
+    <div class="map-selected-label" id="map-selected-label">Seleccionado: <strong>Tejado de Ciudad</strong></div>
+    <div class="char-actions">
+      <button class="menu-btn primary large" onclick="launchGame()">¡EMPEZAR BATALLA! 🔥</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ── NAVEGACIÓN ──
+    function goTo(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // ── LOADING INTRO ──
+    let pct = 0;
+    const fill = document.getElementById('loading-fill');
+    const pctLabel = document.getElementById('loading-pct');
+    const interval = setInterval(() => {
+      pct += Math.random() * 12;
+      if (pct >= 100) { pct = 100; clearInterval(interval); setTimeout(()=> goTo('screen-menu'), 400); }
+      fill.style.width = pct + '%';
+      pctLabel.textContent = Math.floor(pct) + '%';
+    }, 120);
+
+    // ── PERSONAJES ──
+    const charData = [
+      { emoji:'🐻', name:'OSO BRAWLER',    stats:[90,60,80] },
+      { emoji:'🐸', name:'RANA NINJA',     stats:[60,95,50] },
+      { emoji:'🐺', name:'LOBO FEROZ',     stats:[85,75,65] },
+      { emoji:'🦊', name:'ZORRO VELOZ',    stats:[55,100,45] },
+      { emoji:'🐯', name:'TIGRE RUGIENTE', stats:[95,70,70] },
+      { emoji:'🦁', name:'LEON REY',       stats:[80,65,90] },
+    ];
+    let p1Char = 0, p2Char = 1;
+    function selectChar(player, idx) {
+      if (idx > 5) return;
+      const grid = document.getElementById(`p${player}-grid`);
+      grid.querySelectorAll('.char-thumb').forEach(t => t.classList.remove('selected'));
+      grid.querySelectorAll('.char-thumb')[idx].classList.add('selected');
+      const d = charData[idx];
+      document.querySelector(`#p${player}-preview .char-big`).textContent = d.emoji;
+      document.getElementById(`p${player}-name`).textContent = d.name;
+      const bars = document.querySelectorAll(`#p${player}-preview .stat-fill`);
+      bars.forEach((b,i) => b.style.width = d.stats[i] + '%');
+      if(player===1) p1Char=idx; else p2Char=idx;
+    }
+
+    // ── MAPA ──
+    let selectedMap = 'city';
+    function selectMap(card, name) {
+      document.querySelectorAll('.map-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedMap = card.dataset.map;
+      document.getElementById('map-selected-label').innerHTML = `Seleccionado: <strong>${name}</strong>`;
+    }
+
+    function startGame() { goTo('screen-mapselect'); }
+
+    function launchGame() {
+      const p1 = charData[p1Char];
+      const p2 = charData[p2Char];
+      const url = `game.html?p1=${encodeURIComponent(p1.emoji)}&p1name=${encodeURIComponent(p1.name)}&p2=${encodeURIComponent(p2.emoji)}&p2name=${encodeURIComponent(p2.name)}&map=${selectedMap}`;
+      window.location.href = url;
+    }
+
+    // ── SLIDERS ──
+    document.querySelectorAll('.game-slider').forEach(sl => {
+      sl.addEventListener('input', function(){
+        this.nextElementSibling.textContent = this.value + '%';
+      });
+    });
+  </script>
+</body>
+</html>
